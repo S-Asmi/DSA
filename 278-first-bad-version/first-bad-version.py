@@ -1,10 +1,15 @@
-class Solution(object):
-    def firstBadVersion(self, n):
-        l, r = 1, n
-        while l < r:
-            mid = (l + r) // 2
+class Solution:
+    def firstBadVersion(self, n: int) -> int:
+        left, right = 1, n
+        first_bad = n
+        
+        while left <= right:
+            mid = (left + right) // 2
+            
             if isBadVersion(mid):
-                r = mid
+                first_bad = mid
+                right = mid - 1  # Check left for earlier bad
             else:
-                l = mid + 1
-        return l
+                left = mid + 1   # Search right
+        
+        return first_bad
